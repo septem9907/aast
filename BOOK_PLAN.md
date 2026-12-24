@@ -92,6 +92,13 @@ The chapters are in one flat folder so that `import toolkit` works without path 
 4. **Exercises**, with answers folded under a `<details>` tag
 5. A link to the next chapter
 
+**Explanation first** (decided after a review of the first drafts):
+
+- Each concept gets a plain definition, an everyday picture or an example worked by hand, how to read the result, and the common mistakes
+- Text leads and code supports it. A code cell does one step, and the text before it says what the step does
+- Chapter code stays in the notebook where the reader can see it. No helper module for simulations or charts
+- `toolkit.py` holds only formulas that an earlier chapter explains, and the two tools that every later chapter needs: the simulator and the backtest
+
 Style: short sentences and plain English for a reader who knows some Python. Explain each finance term at first use. Reuse the charts' look from `notebooks/`. Fix random seeds. Each chapter should run in under a minute.
 
 ## Toolkit
@@ -133,15 +140,16 @@ run_strategy(price, forecast, ..., close_on_forecast=False, buffer=None, continu
 
 ## Steps
 
-- [ ] Create `develop` and save this plan
-- [ ] `toolkit.py` and its tests, matching values already checked against the spreadsheets
-- [ ] Part One: chapters 1 to 4
-- [ ] Part Two: chapters 5 to 8
-- [ ] Part Three: chapters 9 to 11
-- [ ] Part Four: chapters 12 to 14
-- [ ] Part Five: chapters 15 and 16
-- [ ] `book/README.md` and the pointer in `LEARNING_PLAN.md`
-- [ ] Review and commit on `develop`
+- [x] Create `develop` and save this plan
+- [x] `toolkit.py` and its tests, matching values already checked against the spreadsheets
+- [x] Part One: chapters 1 to 4
+- [x] Part Two: chapters 5 to 8
+- [x] Part Three: chapters 9 to 11
+- [x] Part Four: chapters 12 to 14
+- [x] Part Five: chapters 15 and 16
+- [x] `book/README.md` and the pointer in `LEARNING_PLAN.md`
+- [x] Expand the explanations in every chapter, after feedback that there was too much code and too little text
+- [x] Review and commit on `develop`
 
 ## Done means
 

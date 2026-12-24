@@ -12,6 +12,8 @@ uv run jupyter lab
 
 Open `notebooks/` and work in number order. Run the cells from top to bottom, then change the numbers and run them again.
 
+**Want the ideas explained first?** [`book/`](book/README.md) is a study book with one chapter for each of the 16 chapters. It explains why each rule exists, in plain words with worked examples. Read a chapter there, then run its companion notebook here.
+
 ## The big idea
 
 **How you choose trades can be art, science or both. How you manage them must follow rules.**
@@ -115,6 +117,7 @@ Two points to **check in the book**, because they may be deliberate:
 | Path | Contents |
 |---|---|
 | `notebooks/` | The 18 notebooks |
+| `book/` | A study book in 16 chapters that explains the ideas |
 | `data/` | Price and forecast series from the spreadsheets, as Parquet |
 
 ### Optional: check against the original spreadsheets
