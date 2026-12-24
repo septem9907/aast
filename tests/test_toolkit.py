@@ -68,6 +68,17 @@ class Forecasts(unittest.TestCase):
         self.assertTrue(forecast.between(-20, 20).all())
 
 
+class SimulatedMarket(unittest.TestCase):
+    def test_correlated_instruments_share_their_trends(self):
+        """Similar instruments must not offer independent trends, or a pool of clones would look diversified."""
+        market = tk.simulate_market(years=60, seed=0, n=2, trend=3, correlation=0.9)
+        yearly_moves = market.pct_change(256).iloc[256::64]
+        self.assertGreater(yearly_moves.corr().iloc[0, 1], 0.8)
+
+    def test_same_seed_gives_the_same_market(self):
+        pd.testing.assert_frame_equal(tk.simulate_market(years=1, seed=4, n=3), tk.simulate_market(years=1, seed=4, n=3))
+
+
 class Backtest(unittest.TestCase):
     dates = pd.bdate_range("2020-01-01", periods=60)
 

@@ -146,22 +146,27 @@ def simulate_market(years=10, seed=0, n=1, sr=0.2, vol=0.25, trend=1.0, trend_da
     sr          average Sharpe ratio of buying and holding
     trend       strength of slow drifts up and down. 0 means pure chance, so nothing can be predicted
     trend_days  how long a drift typically lasts
+    correlation how closely the instruments move together, in daily noise and in trends
     vol_swings  how much volatility itself moves around. 0 means constant
     """
     rng = np.random.default_rng(seed)
     days = int(years * DAYS)
 
-    def slow_wave(persistence):
-        shocks = rng.normal(size=(days, n)) * (1 - persistence**2) ** 0.5
-        wave = np.empty((days, n))
-        wave[0] = rng.normal(size=n)
+    def slow_wave(persistence, columns=n):
+        shocks = rng.normal(size=(days, columns)) * (1 - persistence**2) ** 0.5
+        wave = np.empty((days, columns))
+        wave[0] = rng.normal(size=columns)
         for t in range(1, days):
             wave[t] = persistence * wave[t - 1] + shocks[t]
         return wave
 
     shared, own = rng.normal(size=(days, 1)), rng.normal(size=(days, n))
     noise = correlation**0.5 * shared + (1 - correlation) ** 0.5 * own
-    drift = (sr + trend * slow_wave(math.exp(-1 / trend_days))) / DAYS**0.5
+    trend_memory = math.exp(-1 / trend_days)
+    waves = slow_wave(trend_memory)
+    if correlation:  # instruments that move together also trend together
+        waves = correlation**0.5 * slow_wave(trend_memory, 1) + (1 - correlation) ** 0.5 * waves
+    drift = (sr + trend * waves) / DAYS**0.5
     daily_vol = vol / DAYS**0.5 * np.ones((days, n))
     if vol_swings:
         daily_vol = daily_vol * np.exp(vol_swings * slow_wave(math.exp(-1 / 40)) - vol_swings**2)
